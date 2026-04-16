@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ case.title if case else "Кейс" }}{% endblock %}
+
+{% block content %}
+{% if case %}
+  <div class="page-head">
+    <div>
+      <h1>{{ case.title }}</h1>
+      <p class="muted">{{ case.client_name or "Без имени клиента" }}</p>
+    </div>
+    <span class="badge">{{ case.status }}</span>
+  </div>
+
+  <div class="detail-grid">
+    <section class="panel">
+      <h3>Основная информация</h3>
+      <div class="info-list">
+        <div><strong>ID:</strong> {{ case.id }}</div>
+        <div><strong>Категория:</strong> {{ case.category or "-" }}</div>
+        <div><strong>Статус:</strong> {{ case.status }}</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Действия</h3>
+      <form method="post" action="/cases/{{ case.id }}/generate">
+        <button type="submit" class="btn">Собрать черновик</button>
+      </form>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h3>Исходный материал</h3>
+    <div class="content-box">{{ case.source_text or "Исходный текст не добавлен" }}</div>
+  </section>
+
+  <section class="panel">
+    <h3>Приложения</h3>
+
+    {% if attachments %}
+      <div class="attachments">
+        {% for item in attachments %}
+          <div class="attachment-card">
+            <div class="attachment-name">{{ item.original_name }}</div>
+            <div class="attachment-type">{{ item.file_type }} / {{ item.content_type }}</div>
+
+            {% if item.file_type == "image" %}
+              <img src="{{ item.path }}" alt="{{ item.original_name }}" class="preview-image">
+            {% elif item.file_type == "audio" %}
+              <audio controls class="media-player">
+                <source src="{{ item.path }}">
+              </audio>
+            {% elif item.file_type == "video" %}
+              <video controls class="preview-video">
+                <source src="{{ item.path }}">
+              </video>
+            {% endif %}
+
+            <a class="link-btn" href="{{ item.path }}" target="_blank">Открыть файл</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">Файлы не загружены</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h3>Черновик</h3>
+    <div class="content-box">{{ case.draft_text or "Черновик еще не собран" }}</div>
+  </section>
+{% else %}
+  <div class="panel">
+    <h3>Кейс не найден</h3>
+  </div>
+{% endif %}
+{% endblock %}

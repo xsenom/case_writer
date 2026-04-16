@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Новый кейс{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Новый кейс</h1>
+    <p class="muted">Загрузи текст, фото, видео, аудио и другие файлы</p>
+  </div>
+</div>
+
+<div class="panel">
+  <form method="post" action="/cases/create" enctype="multipart/form-data" class="form-grid">
+    <div class="field">
+      <label>Название кейса</label>
+      <input type="text" name="title" placeholder="Например: Переезд семьи с севера в Тюмень" required>
+    </div>
+
+    <div class="field">
+      <label>Имя клиента</label>
+      <input type="text" name="client_name" placeholder="Например: Андрей и Наталья">
+    </div>
+
+    <div class="field">
+      <label>Категория</label>
+      <input type="text" name="category" placeholder="Например: Переезд / Семейная ипотека">
+    </div>
+
+    <div class="field field-full">
+      <label>Исходный материал</label>
+      <textarea name="source_text" rows="14" placeholder="Вставь заметки, расшифровку голосовых, комментарии эксперта"></textarea>
+    </div>
+
+    <div class="field field-full">
+      <label>Файлы</label>
+      <input type="file" name="files" multiple>
+      <div class="hint">
+        Можно прикладывать фото, видео, аудио, pdf, docx, xlsx и другие файлы
+      </div>
+    </div>
+
+    <div class="field field-full">
+      <button type="submit" class="btn">Сохранить кейс</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

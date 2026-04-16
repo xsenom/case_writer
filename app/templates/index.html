@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Все кейсы{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Все кейсы</h1>
+    <p class="muted">Черновики, материалы и готовые кейсы</p>
+  </div>
+  <a class="btn" href="/cases/new">Создать кейс</a>
+</div>
+
+{% if cases %}
+  <div class="cards">
+    {% for case in cases %}
+      <a class="card case-card" href="/cases/{{ case.id }}">
+        <div class="card-top">
+          <div>
+            <h3>{{ case.title }}</h3>
+            <p class="muted">{{ case.client_name or "Без имени клиента" }}</p>
+          </div>
+          <span class="badge">{{ case.status }}</span>
+        </div>
+
+        <div class="meta-row">
+          <span>{{ case.category or "Без категории" }}</span>
+          <span>ID: {{ case.id }}</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    <h3>Кейсов пока нет</h3>
+    <p class="muted">Создай первый кейс и загрузи материалы клиента</p>
+    <a class="btn" href="/cases/new">Создать кейс</a>
+  </div>
+{% endif %}
+{% endblock %}
